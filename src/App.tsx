@@ -18,8 +18,10 @@ import clubs from "./assets/clubs.png";
 import members from "./assets/member.png";
 import frame from "./assets/Frame 35.png";
 import Unlock from "./components/Unlock";
-import pana from './assets/pana.png'
-import tesla from './assets/tesla.png'
+import pana from "./assets/pana.png";
+import tesla from "./assets/tesla.png";
+import Card from "./components/Card";
+import Footer from "./components/Footer";
 
 function App() {
   const allLogos = [logo, logo1, logo2, logo3, logo4, logo5, logo6];
@@ -33,34 +35,45 @@ function App() {
       { img: payment, value: "76321+", label: "Payments made" },
     ],
   ];
-
-  return (
+return (
     <>
-      <div className="px-26 py-15 flex flex-row justify-center items-center gap-20 w-full h-[90.5vh] bg-gray-200 ">
-        <div className="flex flex-col  gap-6">
-          <h2 className="text-[#494949] font-semibold  text-6xl">
+      {/* Hero Section */}
+      <div className="px-6 md:px-26 py-10 flex flex-col md:flex-row justify-center items-center gap-10 md:gap-20 w-full bg-gray-200">
+        <div className="flex flex-col gap-6 text-center md:text-left">
+          <h2 className="text-[#494949] font-semibold text-3xl sm:text-4xl md:text-6xl leading-tight">
             Lessons and insights
-            <br /> <span className="text-[#4CAF4F]">From 8 years </span>{" "}
+            <br />
+            <span className="text-[#4CAF4F]">From 8 years </span>
           </h2>
-          <p className="text-gray-500">
+          <p className="text-gray-500 text-sm sm:text-base">
             Where to grow your business as a photographer: site or social media?
           </p>
-          <Button btnText="Register" />
+          <div className="flex justify-center md:justify-start">
+            <Button btnText="Register" />
+          </div>
         </div>
 
         <div>
-          <img className="w-[372px] h-[382px]" src={heroImg} alt="" />
+          <img
+            className="w-64 h-64 sm:w-80 sm:h-80 md:w-[372px] md:h-[382px]"
+            src={heroImg}
+            alt=""
+          />
         </div>
       </div>
+
+      {/* Clients */}
       <div className="my-12">
         <Client
           title="Our Clients"
           text="We have been working with some Fortune 500+ clients"
           logos={allLogos}
-          className="h-12"
+          className="h-10 sm:h-12"
         />
       </div>
-      <div className="flex  flex-col justify-center items-center my-6">
+
+      {/* Community */}
+      <div className="flex flex-col justify-center items-center my-6">
         <Client
           title={
             <>
@@ -69,95 +82,100 @@ function App() {
               in a single system
             </>
           }
-          text="Who is Nextcent suitable for?
-"
+          text="Who is Nextcent suitable for?"
         />
-        <div className="flex gap-63">
-          <div className="iconsDetail ">
+        <div className="flex flex-wrap justify-center gap-10 md:gap-20 mt-6">
+          <div className="iconsDetail">
             <img src={icon2} alt="" />
-            <p className="text-2xl font-bold">
-              Membership
-              <br />
-              Organisations
+            <p className="text-lg md:text-2xl font-bold">
+              Membership <br /> Organisations
             </p>
           </div>
           <div className="iconsDetail">
             <img src={icon} alt="" />
-            <p className="text-2xl font-bold">
-              Clubs And
-              <br />
-              Groups
+            <p className="text-lg md:text-2xl font-bold">
+              Clubs And <br /> Groups
             </p>
           </div>
-
           <div className="iconsDetail">
             <img src={icon1} alt="" />
-            <p className="text-2xl font-bold">
-              National
-              <br />
-              Associations
+            <p className="text-lg md:text-2xl font-bold">
+              National <br /> Associations
             </p>
           </div>
         </div>
       </div>
-      {/* Body section*/}
-      <div className="h-[120vh]">
 
-        <Unlock frame={frame} title="The unseen of spending three years at Pixelgrade" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet justo ipsum. Sed accumsan quam vitae est varius fringilla. Pellentesque placerat vestibulum lorem sed porta. Nullam mattis tristique iaculis. Nullam pulvinar sit amet risus pretium auctor. Etiam quis massa pulvinar, aliquam quam vitae, tempus sem. Donec elementum pulvinar odio."/>
-        {/*Achivements section*/}
+      {/* Body */}
+      <div className="my-12">
+        <Unlock
+          frame={frame}
+          title="The unseen of spending three years at Pixelgrade"
+          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit..."
+        />
 
-        <div className=" w-full flex justify-between items-center px-[7%] bg-gray-200">
-          <div>
-            <h3 className="text-[#494949] text-3xl font-bold">
+        {/* Achievements */}
+        <div className="w-full flex flex-col md:flex-row justify-between items-center gap-10 px-6 md:px-[7%] py-10 bg-gray-200">
+          <div className="text-center md:text-left">
+            <h3 className="text-[#494949] text-2xl md:text-3xl font-bold">
               Helping a local
               <br />
               <span className="text-[#4CAF4F]">business reinvent itself</span>
             </h3>
-            <p className="text-[#717171]">
+            <p className="text-[#717171] text-sm md:text-base mt-2">
               reached here with our hard work and dedication
             </p>
           </div>
 
-          <div>
-            <div className="flex justify-center items-start gap-10 py-[45px]">
-              {stats.map((col, i) => (
-                <div key={i} className="flex flex-col gap-6">
-                  {col.map((item, j) => (
-                    <div
-                      key={j}
-                      className="flex items-center  gap-4"
-                    >
-                      <img
-                        src={item.img}
-                        alt={item.label}
-                        className="h-10 w-10"
-                      />
-                      <div className="flex flex-col">
-                        <h4 className="font-bold text-lg">{item.value}</h4>
-                        <p className="text-sm text-gray-600">{item.label}</p>
-                      </div>
+          <div className="flex flex-wrap justify-center md:flex-nowrap gap-8">
+            {stats.map((col, i) => (
+              <div key={i} className="flex flex-col gap-6">
+                {col.map((item, j) => (
+                  <div key={j} className="flex items-center gap-4">
+                    <img
+                      src={item.img}
+                      alt={item.label}
+                      className="h-8 w-8 sm:h-10 sm:w-10"
+                    />
+                    <div className="flex flex-col">
+                      <h4 className="font-bold text-base sm:text-lg">
+                        {item.value}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-gray-600">
+                        {item.label}
+                      </p>
                     </div>
-                  ))}
-                </div>
-              ))}
-            </div>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
-                {/* Calender */}
-                <Unlock frame={pana} title="How to design your site footer like we did" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet justo ipsum. Sed accumsan quam vitae est varius fringilla. Pellentesque placerat vestibulum lorem sed porta. Nullam mattis tristique iaculis. Nullam pulvinar sit amet risus pretium auctor. Etiam quis massa pulvinar, aliquam quam vitae, tempus sem. Donec elementum pulvinar odio."/>
-         <div className="py-8 bg-gray-200">
 
-    {/* <div className="my-8"> */}
-                <Unlock frame={tesla} text="Lorem ipsum dolor sit amet consectetur adipisicing elit. Est maiores omnis consectetur cupiditate aperiam, consequatur quisquam accusantium repellat dolorum unde fuga sit quos? Est, officiis! Vero veritatis, vitae rerum laboriosam unde exercitationem ipsam quisquam sequi corrupti nisi ut impedit repellat qui? Molestias blanditiis, vero, sed, suscipit perferendis aut deserunt quia quam sequi veniam hic quas!"/>
-                <div>
-                  <p className="text-[#4CAF4F]">Tim Smith</p>
-                </div>
-                {/* </div> */}
-         </div>
+        {/* Footer section */}
+        <Unlock
+          frame={pana}
+          title="How to design your site footer like we did"
+          text="Lorem ipsum dolor sit amet..."
+        />
 
+        <div className="flex gap-6 flex-col items-center py-8 m-auto bg-gray-200">
+          <Unlock
+            frame={tesla}
+            text="Lorem ipsum dolor sit amet consectetur adipisicing elit..."
+            showButton={false}
+            extraTitle="Tim Smith"
+            extraText="British Dragon Boat Racing Association"
+            logos={allLogos}
+          />
+        </div>
+
+        <Card />
+        <Footer />
       </div>
     </>
   );
 }
+
 
 export default App;
