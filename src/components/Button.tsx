@@ -1,9 +1,11 @@
-
-const Button = () => {
+type text = {
+  btnText: string
+}
+const Button = ({btnText}: text) => {
   return (
     <div>
         
-        <button className="bg-[#4CAF4F] py-2 px-7 rounded text-white cursor-pointer">Register</button>
+        <button className="bg-[#4CAF4F] py-[8px] px-[12px] rounded text-white cursor-pointer">{btnText}</button>
     </div>
   )
 }

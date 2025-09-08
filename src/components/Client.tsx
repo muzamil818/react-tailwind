@@ -2,7 +2,7 @@ import "./client.css";
 
 
 type props = {
-  title: string;
+  title: React.ReactNode;
   text: string;
   logos?:string[],
   className?: string
@@ -12,7 +12,7 @@ type props = {
 const Client = ({ title, text, logos, className }: props) => {
   return (
     <div className=" flex flex-col justify-center items-center gap-6 w-full h-[133px] py-3.5 px-32">
-      <div className="flex flex-col justify-center items-center gap-2">
+      <div className="flex flex-col justify-center items-center gap-3 text-center">
         <h1 className="text-4xl text-[#4D4D4D] font-semibold">{title}</h1>
         <p className="text-[#717171] text-[13.5px]">{text}</p>
       </div>

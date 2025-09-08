@@ -1,0 +1,16 @@
+.iconsDetail{
+    display: flex;
+    justify-content: center;
+    align-items: Center;
+    flex-direction: column;
+    gap: 15px;
+    padding: 40px;
+}
+.iconsDetail p{
+    font-size: 18px;
+    text-align: center;
+    color: #4D4D4D;
+}
+.iconsDetail img{
+    height: 63px;
+}

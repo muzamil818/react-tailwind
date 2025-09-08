@@ -1,3 +1,4 @@
+import "./nav.css"
 import logo from "../assets/headerLogo.png"
 const Nav = () => {
   return (
@@ -9,11 +10,11 @@ const Nav = () => {
 
        <div className="mr-18 " >
 
-        <ul className="flex gap-2 text-gray-600">
-            <li>Home</li>
-            <li>About</li>
-            <li>Services</li>
-            <li>Contact</li>
+        <ul className="flex gap-2  text-gray-600">
+            <li className="links">Home</li>
+            <li className="links">About</li>
+            <li className="links">Services</li>
+            <li className="links">Contact</li>
         </ul>
         </div>
   
